@@ -1,72 +1,59 @@
 # Abel Prasad
 
-**Associate Software Engineer @ Ascensus** · Penn State CS, Dec 2026 · Philadelphia, PA
+I build AI tools that have to work at 3 AM.
 
-I build systems I actually need — real data, real users, real deployments.
+I am an Associate Software Engineer at Ascensus, and I finished my Penn State CS degree in Dec 2026. I live in Philadelphia. Outside work I run a rescue platform with 1,468 dogs live, an MCP server that diagnosed a real sync failure in 17 seconds, and agents on hardware I host myself.
 
-**By the numbers:** 150+ dogs live on DOGSRUN · Snyk findings 41 → 23, 0 critical · 327 tests across two shipped tools · 6,000+ listings scored by Scout · 40+ application fields autofilled by Fillr
-
----
-
-## Now Building
-
-- **SENTINEL monorepo rebuild** — rebuilding the aircraft anomaly detector as a proper monorepo from scratch.
-- **DOGSRUN continuous scraping** — ACCT Philly live feed via Shelterluv, PSPCA next, syncing shelter dogs to rescues automatically.
+Some numbers: 1,468 dogs live across 26 shelter sources in 16 states, Snyk findings down from 41 to 23 with zero critical, and 6,000+ listings scored by Scout so I do not have to read them by hand.
 
 ---
 
-## Proof — Featured Projects
+## What I am working on
 
-### [SENTINEL](https://github.com/abelprasad/sentinel) — Aircraft Anomaly Detection System
+- Debrief. When production breaks, I end up checking GitHub, Vercel, and Supabase one by one. Debrief lines them up by commit and deploy window and gives my agent one diagnosis: the suspect, the evidence, what would prove it wrong, and whether to roll back. It has ten read-only tools at about 5.5k tokens total. It caught a real DOGSRUN sync failure in 17 seconds, where one shelter reported 13 dogs, the feed only saw 6, and the safety guard refused to hide the rest. It is private while I finish the launch audit.
+- DOGSRUN. In Dec 2026 I audited my own platform and shipped the fixes: closed browser-write holes, repaired an alert pipeline that had been silently broken since May, locked down the sync, and rebuilt digests.
 
-Pattern of Life analyzer ingesting live ADS-B aircraft data. Builds behavioral baselines per entity, scores deviations across altitude, speed, and heading, and surfaces anomalies with LLM summaries. JWT auth + RBAC, Angular live map with real-time markers. Full CI/CD via GitHub Actions → Docker Hub → self-hosted Linux server.
+---
 
-`Java 21` `Spring Boot` `PostgreSQL` `Angular` `Docker` `Leaflet`
+## Projects
 
-### [DOGSRUN](https://dogsrun.org) — Shelter-to-Rescue Matching Platform
+### DOGSRUN, dogsrun.org
+Shelters post dogs and rescues pull them. The matching used to happen in spreadsheets and group chats, so I built a platform for it. It carries 1,468 dogs from 26 shelter sources across 16 states through 2 adapters. The sync takes two misses before it hides a dog, and a mass-hide guard stops a broken source from wiping listings. The rescue team using it is non-technical, so I keep the interface plain and worry about the stack myself.
+`Next.js 16` `Supabase` `TypeScript` `Vercel` `Resend`
 
-Production nonprofit platform live at dogsrun.org. 150+ dogs, full shelter + rescue registration flow, 501(c)(3) approval, alert matching engine, standalone admin portal, Sentry monitoring. ACCT Philly live feed merged to main, 58/58 tests passing.
+### Debrief, private, launching soon
+Official MCP servers mirror whole APIs, which uses a lot of context. Debrief has ten tools built around one question: why did production break? It correlates GitHub Actions, Vercel deploys, and Supabase errors into a suspect with a confidence level, a timeline, a falsifier, and rollback advice. It is read-only, scrubs secrets out of logs, and audit-logs every call. Fixture evals cover every tool so I can measure whether the diagnosis was right. It goes public after the security audit.
+`TypeScript` `MCP` `Node.js`
 
-`Next.js 16` `Supabase` `TypeScript` `Vercel` `Resend` `Playwright`
+### SENTINEL
+I built this after getting interested in aircraft patterns. It watches live ADS-B data, learns what normal looks like for each aircraft, and flags anything unusual with an LLM summary. It has JWT auth, role-based access, and a live map, and it runs on a Linux server in my house.
+`Java 21` `Spring Boot` `PostgreSQL` `Angular` `Docker`
 
-### [Scout](https://github.com/abelprasad/Scout) — Mission-Agnostic Agent Framework
-
-Self-hosted multi-agent system running on my home server. Generic discover → score → notify pipeline with pluggable missions — point it at internships, eBay flips, job hunts, anything. Scored 6,000+ job listings and cut manual review by ~80%. Local LLM scoring via Ollama, Telegram digests, web dashboard.
-
-`Python` `FastAPI` `Playwright` `Ollama` `SQLite`
-
-### [Fillr](https://github.com/abelprasad/fillr) — AI Job Application Autofill
-
-Manifest V3 Chrome extension with 40+ field detection across Greenhouse, Lever, Workday, Taleo, and LinkedIn. LLM-generated cover letters and custom Q&A grounded in your actual resume via PDF.js.
-
-`JavaScript` `Chrome MV3` `Groq API`
+### Scout
+Scout is my own agent setup. It discovers listings, scores them, and only bothers me when something looks worth it. It has scored 6,000+ listings so far and cut my manual review by about 80%. It runs with bounded tools, approval gates, and memory that survives sessions.
+`Python` `FastAPI` `Ollama` `SQLite`
 
 ---
 
 ## Experience
 
-**Associate Software Engineer @ Ascensus** *(Jul 2026 – Present)* — Dresher, PA
-- Led supply-chain security remediation across 20 production manifests, cutting Snyk findings from 41 to 23 with 0 critical.
-- Built a local AI agent workflow that turns vulnerability reports into tested, audited draft PRs — 207 tests.
-- Built a Playwright-based branding QA agent with deterministic checks and HTML reports — 120 tests.
+Associate Software Engineer, Ascensus (Jul 2026 to Present), Dresher, PA
+- Took supply-chain security across 20 production manifests from 41 Snyk findings down to 23, with zero critical.
+- Built an AI agent workflow that turns vulnerability reports into tested draft PRs for a human to approve.
 
-**Software Engineer Intern @ DOGSRUN** *(Feb 2026 – Jun 2026)* — Rebuilt the platform on Next.js + Supabase. Shipped state filter, bulk import scraper, standalone admin portal, full security hardening, and a 58-test suite. 150 dogs live in production.
+Software Engineer, DOGSRUN (Feb 2026 to Present)
+- Rebuilt the platform on Next.js and Supabase, scaled ingestion to 26 shelter sources, and shipped the Dec 2026 audit-hardening fixes.
 
 ---
 
 ## Tech
+Languages: Java, Python, TypeScript, JavaScript, SQL
+AI: MCP, LLM orchestration, agentic pipelines, evals, Ollama
+Frontend: Angular, React, Next.js, Tailwind CSS
+Backend: Spring Boot, FastAPI, Node.js, PostgreSQL, Supabase
+Infra: Docker, GitHub Actions, Linux, Tailscale, Vercel
 
-```
-Languages   Java · Python · TypeScript · JavaScript · SQL
-Frontend    Angular · React · Next.js · Tailwind CSS · Leaflet
-Backend     Spring Boot · FastAPI · Node.js · REST · WebSocket
-AI/ML       LLM Orchestration · Agentic Pipelines · Groq · Ollama · RAG
-Databases   PostgreSQL · Supabase · SQLite · MongoDB
-Infra       Docker · GitHub Actions · Linux · Tailscale · AWS · Vercel
-```
-
----
-
-## Connect
-
-[Portfolio](https://abelprasad.github.io) · [LinkedIn](https://linkedin.com/in/abel-prasad) · abelprasad4@gmail.com
+## Find me
+Portfolio: abelprasad.dev
+LinkedIn: linkedin.com/in/abel-prasad
+Email: abelprasad4@gmail.com
