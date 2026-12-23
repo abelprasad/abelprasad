@@ -1,6 +1,6 @@
 # Abel Prasad
 
-I build AI tools that have to work at 3 AM.
+I build AI tools that hold up in production.
 
 I am an Associate Software Engineer at Ascensus, and I finished my Penn State CS degree in Dec 2026. I live in Philadelphia. Outside work I run a rescue platform with 1,468 dogs live, an MCP server that diagnosed a real sync failure in 17 seconds, and agents on hardware I host myself.
 
